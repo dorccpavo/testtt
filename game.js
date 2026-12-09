@@ -13,7 +13,7 @@ const stakes = [5, 10, 20, 50, 100];
 const tickets = symbols.flatMap(symbol => Array(symbol.weight).fill(symbol));
 const reels = [...document.querySelectorAll(".reel")];
 const ui = Object.fromEntries(
-  ["balance", "won", "bet", "status", "minus", "plus", "spin", "reset", "payouts"]
+  ["balance", "won", "bet", "status", "minus", "plus", "spin", "lever", "reset", "payouts"]
     .map(id => [id, document.getElementById(id)])
 );
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -75,6 +75,8 @@ function renderControls() {
   ui.won.textContent = reward.toLocaleString("zh-CN");
   ui.bet.textContent = stakes[stakeIndex];
   ui.spin.disabled = spinning || balance < stakes[stakeIndex];
+  ui.lever.disabled = ui.spin.disabled;
+  ui.lever.classList.toggle("pulled", spinning);
   ui.minus.disabled = spinning || stakeIndex === 0;
   ui.plus.disabled = spinning || stakeIndex === stakes.length - 1 || stakes[stakeIndex + 1] > balance;
   ui.reset.disabled = spinning;
@@ -131,7 +133,7 @@ function reset() {
     showSymbol(reel, [symbols[5], symbols[1], symbols[0]][index]);
   });
   ui.status.classList.remove("win");
-  ui.status.textContent = "设置本轮积分，然后开始旋转。";
+  ui.status.textContent = "拉动侧杆或按下「旋转」开始。";
   renderControls();
 }
 
@@ -151,5 +153,6 @@ for (const symbol of symbols) {
 ui.minus.addEventListener("click", () => { stakeIndex--; renderControls(); });
 ui.plus.addEventListener("click", () => { stakeIndex++; renderControls(); });
 ui.spin.addEventListener("click", spin);
+ui.lever.addEventListener("click", spin);
 ui.reset.addEventListener("click", reset);
 renderControls();
