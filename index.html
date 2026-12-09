@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100b21">
+<title>星夜转轮 · 虚拟积分街机</title>
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>NIGHT ARCADE</span></div>
+  <button id="reset" class="reset" type="button">↻ 重新开始</button>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <p class="eyebrow"><span></span> THE MIDNIGHT SLOTS <span></span></p>
+    <h1 id="title">星夜转轮</h1>
+    <p class="subtitle">转动三道转轮，收集属于你的星夜积分。</p>
+  </section>
+  <div class="game">
+    <section class="machine" aria-label="老虎机">
+      <div class="dashboard">
+        <div><span class="caption">我的积分</span><strong id="balance">500</strong></div>
+        <div><span class="caption">本轮奖励</span><strong id="won">0</strong></div>
+      </div>
+      <div class="frame">
+        <div class="reels" id="reels" aria-label="转轮结果">
+          <div class="reel"><span role="img" aria-label="樱桃">🍒</span></div>
+          <div class="reel"><span role="img" aria-label="星星">🌟</span></div>
+          <div class="reel"><span role="img" aria-label="宝石">💎</span></div>
+        </div>
+      </div>
+      <p id="status" class="status" role="status">设置本轮积分，然后开始旋转。</p>
+      <div class="controls">
+        <div class="stake">
+          <button id="minus" type="button" aria-label="减少本轮积分">−</button>
+          <div><span class="caption">本轮积分</span><strong id="bet">10</strong></div>
+          <button id="plus" type="button" aria-label="增加本轮积分">+</button>
+        </div>
+        <button id="spin" type="button" class="spin"><span aria-hidden="true">✦</span> 旋转</button>
+      </div>
+    </section>
+    <aside class="paytable" aria-labelledby="prizes">
+      <div class="pay-header"><span class="pay-icon" aria-hidden="true">✧</span><div><h2 id="prizes">奖励表</h2><p>奖励按本轮积分计算</p></div></div>
+      <ul id="payouts"></ul>
+      <p class="rule">三连按对应倍率派奖。任意两枚相同符号返还本轮积分。</p>
+    </aside>
+  </div>
+</main>
+<footer><span aria-hidden="true">◇</span> 仅供娱乐 · 虚拟积分无真实货币价值</footer>
+</body>
+</html>
