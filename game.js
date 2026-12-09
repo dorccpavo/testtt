@@ -56,12 +56,18 @@ async function stopReel(reel, result, index) {
   reel.append(strip);
   reel.classList.add("rolling");
   try {
+    const drum = (position, tilt = 0) =>
+      `perspective(420px) rotateX(${tilt}deg) translateY(-${position * 100}%)`;
     const animation = strip.animate([
-      { transform: "translateY(0)", filter: "blur(0)", easing: "cubic-bezier(.38, 0, .73, .6)" },
-      { transform: `translateY(-${steps * 70}%)`, filter: "blur(2.5px)", offset: .58, easing: "cubic-bezier(.12, .52, .37, 1)" },
-      { transform: `translateY(-${steps * 100 + 5}%)`, filter: "blur(0)", offset: .92, easing: "ease-out" },
-      { transform: `translateY(-${steps * 100}%)`, filter: "blur(0)" },
-    ], { duration: 1000 + index * 280, fill: "forwards" });
+      { transform: drum(0), filter: "blur(0)", easing: "cubic-bezier(.38, 0, .65, .64)" },
+      { transform: drum(steps - 2), filter: "blur(1.4px)", offset: .54 },
+      { transform: drum(steps - 1.5, 25), filter: "blur(.8px)", offset: .60 },
+      { transform: drum(steps - 1), filter: "blur(.25px)", offset: .69, easing: "ease-in" },
+      { transform: drum(steps - .72, 19), filter: "blur(0)", offset: .77 },
+      { transform: drum(steps - .32, -12), filter: "blur(0)", offset: .86, easing: "ease-out" },
+      { transform: drum(steps + .06, 6), filter: "blur(0)", offset: .95, easing: "ease-out" },
+      { transform: drum(steps), filter: "blur(0)" },
+    ], { duration: 1480 + index * 280, fill: "forwards" });
     await animation.finished;
   } finally {
     showSymbol(reel, result);

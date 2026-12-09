@@ -78,6 +78,8 @@ h1 { margin: 0; color: #ffe8ad; font-size: 14pt; line-height: 1.2; letter-spacin
   box-shadow: 0 2px #1a0f24;
 }
 .lever {
+  --lever-tilt: -10deg;
+  --lever-sway: 7deg;
   position: absolute;
   z-index: 2;
   top: 94px;
@@ -89,6 +91,8 @@ h1 { margin: 0; color: #ffe8ad; font-size: 14pt; line-height: 1.2; letter-spacin
   border-radius: 16px;
   background: transparent;
   touch-action: manipulation;
+  perspective: 250px;
+  perspective-origin: 50% 86%;
 }
 .lever:disabled { opacity: 1; }
 .lever::before {
@@ -100,19 +104,32 @@ h1 { margin: 0; color: #ffe8ad; font-size: 14pt; line-height: 1.2; letter-spacin
   height: 35px;
   border: 1px solid #e2bd97;
   border-radius: 4px 15px 15px 4px;
-  background: linear-gradient(#e5c6a8, #81566b 52%, #3c2546);
-  box-shadow: 4px 3px 7px #0f081b;
+  background: linear-gradient(#fff0cb 4%, #c6988b 28%, #4c304a 53%, #7e5367 68%, #2c192f);
+  box-shadow: inset 0 1px 2px #fff8d7b3, 4px 4px 0 #211229, 6px 6px 9px #0f081b;
+}
+.lever::after {
+  content: "";
+  position: absolute;
+  bottom: 13px;
+  left: 17px;
+  width: 19px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #cb9c85;
+  background: radial-gradient(ellipse at 32% 24%, #fff4cb, #b68a79 32%, #57394e 65%, #2b192c);
+  box-shadow: 2px 2px 4px #180e22;
 }
 .lever-arm {
   position: absolute;
   bottom: 21px;
   left: 23px;
-  width: 8px;
+  width: 10px;
   height: 101px;
   border-radius: 5px;
-  background: linear-gradient(90deg, #704655, #fff0cf 32%, #bf8b7b 65%, #57354f);
-  box-shadow: 2px 1px 4px #160d26;
-  transform: rotate(9deg);
+  background: linear-gradient(90deg, #4e3348, #ab7a74 20%, #fff5d9 38%, #d2a08b 54%, #674358 82%, #312038);
+  box-shadow: 2px 1px 5px #160d26;
+  transform: rotateZ(var(--lever-sway)) rotateX(var(--lever-tilt));
+  transform-style: preserve-3d;
   transform-origin: center bottom;
   transition: transform .42s cubic-bezier(.22, 1.35, .53, 1);
 }
@@ -121,18 +138,18 @@ h1 { margin: 0; color: #ffe8ad; font-size: 14pt; line-height: 1.2; letter-spacin
   position: absolute;
   top: -15px;
   left: 50%;
-  width: 30px;
-  height: 30px;
-  transform: translateX(-50%);
-  border: 1px solid #ff98aa;
+  width: 32px;
+  height: 32px;
+  transform: translateX(-50%) rotateX(calc(-1 * var(--lever-tilt)));
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 25%, #ffd0cd, #e66b8b 27%, #aa285b 57%, #481333 88%);
-  box-shadow: 2px 4px 8px #180b24;
+  background: radial-gradient(ellipse at 32% 23%, #fff0e8 0%, #ffc3bd 8%, #f07991 24%, #b72859 49%, #6a143d 70%, #380b29 85%, #9a3f67 100%);
+  box-shadow: inset -2px -3px 6px #320924a6, 3px 5px 9px #180b24a6;
+  transition: transform .42s cubic-bezier(.22, 1.35, .53, 1);
 }
-.lever:hover:not(:disabled) .lever-arm { transform: rotate(15deg); }
-.lever:active:not(:disabled) .lever-arm, .lever.pulled .lever-arm {
-  transform: rotate(19deg) scaleY(.48);
-  transition: transform .18s ease-in;
+.lever:hover:not(:disabled) { --lever-sway: 11deg; }
+.lever:active:not(:disabled), .lever.pulled {
+  --lever-tilt: 66deg;
+  --lever-sway: 13deg;
 }
 .paytable { border: 1px solid #62477f; border-radius: 24px; box-shadow: 0 22px 50px #08051279, inset 0 1px #ad8dcb37; }
 .dashboard, .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -202,5 +219,5 @@ footer span { color: var(--gold); margin-right: 4px; }
   .frame { padding: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lever .lever-arm { transition: none; }
+  .lever .lever-arm, .lever .lever-arm::before { transition: none; }
 }
