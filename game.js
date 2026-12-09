@@ -32,6 +32,44 @@ function chooseSymbol() {
   return tickets[Math.floor(Math.random() * tickets.length)];
 }
 
+async function stopReel(reel, result, index) {
+  reel.classList.remove("match");
+  if (reducedMotion.matches || typeof reel.animate !== "function") {
+    showSymbol(reel, result);
+    return;
+  }
+
+  const display = reel.firstElementChild;
+  const strip = document.createElement("div");
+  strip.className = "reel-strip";
+  strip.setAttribute("aria-hidden", "true");
+  const steps = 11 + index * 4;
+  const sequence = Array.from({ length: steps - 1 }, (_, step) =>
+    symbols[(step + index * 2) % symbols.length].icon
+  );
+  for (const icon of [display.textContent, ...sequence, result.icon, symbols[index].icon]) {
+    const cell = document.createElement("span");
+    cell.textContent = icon;
+    strip.append(cell);
+  }
+
+  reel.append(strip);
+  reel.classList.add("rolling");
+  try {
+    const animation = strip.animate([
+      { transform: "translateY(0)", filter: "blur(0)", easing: "cubic-bezier(.38, 0, .73, .6)" },
+      { transform: `translateY(-${steps * 70}%)`, filter: "blur(2.5px)", offset: .58, easing: "cubic-bezier(.12, .52, .37, 1)" },
+      { transform: `translateY(-${steps * 100 + 5}%)`, filter: "blur(0)", offset: .92, easing: "ease-out" },
+      { transform: `translateY(-${steps * 100}%)`, filter: "blur(0)" },
+    ], { duration: 1000 + index * 280, fill: "forwards" });
+    await animation.finished;
+  } finally {
+    showSymbol(reel, result);
+    strip.remove();
+    reel.classList.remove("rolling");
+  }
+}
+
 function renderControls() {
   ui.balance.textContent = balance.toLocaleString("zh-CN");
   ui.won.textContent = reward.toLocaleString("zh-CN");
@@ -69,7 +107,7 @@ function settle(results, stake) {
   renderControls();
 }
 
-function spin() {
+async function spin() {
   const stake = stakes[stakeIndex];
   if (spinning || balance < stake) return;
   spinning = true;
@@ -80,19 +118,8 @@ function spin() {
   renderControls();
 
   const results = reels.map(chooseSymbol);
-  const animate = !reducedMotion.matches;
-  const stops = reels.map((reel, index) => new Promise(resolve => {
-    reel.classList.remove("match");
-    reel.classList.toggle("rolling", animate);
-    const interval = animate ? setInterval(() => showSymbol(reel, chooseSymbol()), 85) : null;
-    setTimeout(() => {
-      clearInterval(interval);
-      reel.classList.remove("rolling");
-      showSymbol(reel, results[index]);
-      resolve();
-    }, animate ? 480 + 150 * index : 0);
-  }));
-  Promise.all(stops).then(() => settle(results, stake));
+  await Promise.allSettled(reels.map((reel, index) => stopReel(reel, results[index], index)));
+  settle(results, stake);
 }
 
 function reset() {
