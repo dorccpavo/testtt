@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#100b21">
+<meta name="theme-color" content="#121b25">
 <title>星夜转轮 · 虚拟积分街机</title>
 <link rel="stylesheet" href="style.css">
 <script src="game.js" defer></script>
@@ -33,16 +33,18 @@
             <div class="reel"><span role="img" aria-label="宝石">💎</span></div>
           </div>
         </div>
-        <p id="status" class="status" role="status">拉动侧杆或按下「旋转」开始。</p>
-        <div class="controls">
-          <div class="stake">
-            <button id="minus" type="button" aria-label="减少本轮积分">−</button>
-            <div><span class="caption">本轮积分</span><strong id="bet">10</strong></div>
-            <button id="plus" type="button" aria-label="增加本轮积分">+</button>
+        <div class="control-panel">
+          <p id="status" class="status" role="status">拉动侧杆或按下「旋转」开始。</p>
+          <div class="controls">
+            <div class="stake">
+              <button id="minus" type="button" aria-label="减少本轮积分">−</button>
+              <div><span class="caption">本轮积分</span><strong id="bet">10</strong></div>
+              <button id="plus" type="button" aria-label="增加本轮积分">+</button>
+            </div>
+            <button id="spin" type="button" class="spin"><span aria-hidden="true">✦</span> 旋转</button>
           </div>
-          <button id="spin" type="button" class="spin"><span aria-hidden="true">✦</span> 旋转</button>
         </div>
-        <div class="coin-tray" aria-hidden="true"></div>
+        <div class="plinth" aria-hidden="true"><div class="coin-tray"></div></div>
       </div>
       <button id="lever" type="button" class="lever" aria-label="拉动侧杆，开始旋转" title="拉动侧杆">
         <span class="lever-arm" aria-hidden="true"></span>
